@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Navideña</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #071e16, #123e2b, #071e16);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 25px 12px;
+}
+
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 470px;
+  padding: 38px 25px;
+  text-align: center;
+  background: rgba(5, 30, 20, .94);
+  border: 2px solid #d8b45a;
+  border-radius: 22px;
+  box-shadow: 0 0 35px rgba(218,180,90,.3);
+}
+
+.top {
+  color: #e6c76e;
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+
+h1 {
+  color: #f4d77f;
+  font-size: 43px;
+  margin: 18px 0 5px;
+  text-shadow: 0 0 15px #c99c3b;
+}
+
+.tree {
+  font-size: 65px;
+  margin: 15px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.subtitle {
+  color: #f0e2bd;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.details {
+  margin: 25px 0;
+  padding: 20px;
+  border-top: 1px solid #b99b54;
+  border-bottom: 1px solid #b99b54;
+  line-height: 2;
+  color: #ffe9ac;
+}
+
+button, .whatsapp {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  padding: 14px;
+  margin-top: 13px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button {
+  background: #d9b65e;
+  color: #173021;
+}
+
+.whatsapp {
+  background: #25d366;
+  color: white;
+}
+
+#mensaje {
+  display: none;
+  margin-top: 20px;
+  color: #f7e6b5;
+  line-height: 1.7;
+  animation: aparecer 1s;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+  margin-top: 25px;
+  color: #d9bd76;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="top">✦ UNA NOCHE ESPECIAL ✦</div>
+
+  <div class="tree">🎄</div>
+
+  <h1>¡Feliz Navidad!</h1>
+
+  <p class="subtitle">
+    La magia de la Navidad se disfruta más
+    cuando estamos juntos.
+  </p>
+
+  <h2 style="color:#e9ca79">
+    ¡Estás invitado!
+  </h2>
+
+  <div class="details">
+    📅 <b>Fecha:</b> 24 de diciembre de 2026<br>
+    🕖 <b>Hora:</b> 8:00 PM<br>
+    📍 <b>Lugar:</b> Mi hogar<br>
+    🎁 <b>Evento:</b> Cena Navideña
+  </div>
+
+  <button onclick="mostrarMensaje()">
+    🎁 Abrir invitación
+  </button>
+
+  <div id="mensaje">
+    <h3>✨ ¡Queremos celebrar contigo! ✨</h3>
+    Que esta Navidad esté llena de alegría,
+    amor, unión y momentos inolvidables.
+    <br><br>
+    ¡No faltes, te esperamos con mucho cariño!
+  </div>
+
+  <a class="whatsapp" id="confirmar" href="#" target="_blank">
+    💚 Confirmar asistencia
+  </a>
+
+  <button onclick="compartir()">
+    📲 Compartir invitación
+  </button>
+
+  <div class="footer">
+    Con cariño, ¡te esperamos! ❤️
+    <br>🎅 Ho Ho Ho 🎅
+  </div>
+
+</div>
+
+<script>
+// PERSONALIZA EL NÚMERO CON CÓDIGO DE PAÍS
+const telefono = "5510715203";
+
+const texto = "¡Hola! Confirmo mi asistencia a la Cena Navideña. 🎄";
+
+document.getElementById("confirmar").href =
+  "https://wa.me/" + telefono + "?text=" +
+  encodeURIComponent(texto);
+
+function mostrarMensaje() {
+  document.getElementById("mensaje").style.display = "block";
+}
+
+async function compartir() {
+  const datos = {
+    title: "Invitación Navideña 🎄",
+    text: "¡Estás invitado a nuestra celebración navideña!"
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(datos);
+    } catch(e) {}
+  } else {
+    alert("Para compartir el archivo, adjúntalo directamente desde WhatsApp.");
+  }
+}
+
+// Generar copos de nieve
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
+  snow.style.fontSize = (10 + Math.random() * 15) + "px";
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
